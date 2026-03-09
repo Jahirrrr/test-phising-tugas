@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keamanan Bank</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+        .login-box h2 {
+            color: #1a73e8;
+            margin-bottom: 5px;
+        }
+        .login-box p {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #1557b0;
+        }
+        /* Style untuk layar hasil phishing */
+        #hacked-screen {
+            display: none;
+            border-top: 5px solid #dc3545;
+        }
+        .danger-text {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box" id="login-screen">
+        <h2>Bank BCA</h2>
+        <p>Sesi Anda telah berakhir. Silakan verifikasi ulang akun Anda.</p>
+        <form id="phishing-form">
+            <input type="text" id="username" placeholder="Username atau Email" required>
+            <input type="password" id="password" placeholder="PIN / Password" required>
+            <button type="submit">Verifikasi Sekarang</button>
+        </form>
+    </div>
+
+    <div class="login-box" id="hacked-screen">
+        <h2 class="danger-text">⚠️ SIMULASI PHISHING ⚠️</h2>
+        <p>Data karyawan berhasil direkam ke server *hacker*:</p>
+        <div style="text-align: left; background: #f8f9fa; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+            <p><strong>User:</strong> <span id="stolen-user" class="danger-text"></span></p>
+            <p><strong>Pass:</strong> <span id="stolen-pass" class="danger-text"></span></p>
+        </div>
+        <p style="font-size: 12px; color: gray;">*Ini adalah halaman simulasi untuk keperluan video role-play IT Support.</p>
+    </div>
+
+    <script>
+        // Script untuk menangkap data dan mengubah tampilan layar
+        document.getElementById('phishing-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah halaman me-refresh
+
+            // Mengambil data yang diketik
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            // Menyembunyikan form login
+            document.getElementById('login-screen').style.display = 'none';
+            
+            // Menampilkan layar peringatan beserta data yang "dicuri"
+            document.getElementById('hacked-screen').style.display = 'block';
+            document.getElementById('stolen-user').textContent = user;
+            document.getElementById('stolen-pass').textContent = pass;
+        });
+    </script>
+
+</body>
+</html>
